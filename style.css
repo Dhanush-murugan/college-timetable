@@ -14,6 +14,29 @@
     } 
 }
 
+/* =========================================================
+   DATE PICKER FULL-AREA HITBOX FIX (Desktop & Mobile)
+   Stretches the native picker trigger across 100% of the box
+   ========================================================= */
+.date-input-overlay {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.date-input-overlay::-webkit-calendar-picker-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
 /* Custom Scrollbar for a cleaner look */
 ::-webkit-scrollbar {
     width: 6px;
