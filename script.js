@@ -1,23 +1,56 @@
 const statusCard = document.getElementById('statusCard');
 const timetableSection = document.getElementById('timetableSection');
 const datePicker = document.getElementById('datePicker');
+const dateDropdownBtn = document.getElementById('dateDropdownBtn');
+const todayBtn = document.getElementById('todayBtn');
+
+// Helper: Get Today's Date in Local "YYYY-MM-DD" Format
+function getLocalTodayString() {
+    const today = new Date();
+    return today.getFullYear() + '-' +
+        String(today.getMonth() + 1).padStart(2, '0') + '-' +
+        String(today.getDate()).padStart(2, '0');
+}
 
 // 1. Live Clock
-setInterval(() => {
-    document.getElementById('liveTime').innerText = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-}, 1000);
+function updateClock() {
+    document.getElementById('liveTime').innerText = new Date().toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
 
-// 2. Format Date Name (e.g., "Monday")
+// 2. Format Date Name safely in Local Timezone (e.g., "Monday")
 function getDayName(dateString) {
-    const dateObj = new Date(dateString);
+    const parts = dateString.split("-");
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    const dateObj = new Date(year, month, day);
     return dateObj.toLocaleDateString('en-US', { weekday: 'long' });
 }
 
 // 3. Main UI Update Function
 function updateUI(selectedDate) {
+    if (!selectedDate) return;
+
     // selectedDate format: "YYYY-MM-DD"
     const parts = selectedDate.split("-");
     document.getElementById('dateDisplay').innerText = `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+    // Show or hide "Today" quick reset button
+    const todayStr = getLocalTodayString();
+    if (todayBtn) {
+        if (selectedDate !== todayStr) {
+            todayBtn.classList.remove('hidden');
+        } else {
+            todayBtn.classList.add('hidden');
+        }
+    }
+
     const yearMonth = `${parts[0]}-${parts[1]}`;
     const dayIndex = parseInt(parts[2], 10) - 1; // Array is 0-indexed
 
@@ -44,9 +77,9 @@ function updateUI(selectedDate) {
         order = isHoliday ? "-" : dayConfigStr;
     }
 
-    // Auto-Calculate Working Day Count (Programming Logic!)
+    // Auto-Calculate Working Day Count
     let currentWorkingDay = monthData.baseWorkingDays;
-    for(let i = 0; i <= dayIndex; i++) {
+    for (let i = 0; i <= dayIndex; i++) {
         let loopDay = monthData.days[i];
         if (loopDay && !loopDay.startsWith('-')) {
             currentWorkingDay++;
@@ -113,7 +146,6 @@ function loadTimetable(dayOrder) {
             // Map using dictionaries from data.js
             const fullSubject = subjectList[subjectCode] || subjectCode;
 
-            // புதிய லாஜிக்: ஸ்டாஃப் பெயர் இல்லை என்றால் "சப்ஜெக்ட் பெயர் (Staff)" என காட்டும்
             let fullStaff = staffList[staffCode] || staffCode;
             if (staffCode.trim() === "") {
                 fullStaff = fullSubject + " (Staff)";
@@ -154,18 +186,34 @@ function loadTimetable(dayOrder) {
 
 // 5. Initialize on load
 document.addEventListener('DOMContentLoaded', () => {
-    // Set default date to August 11, 2026 as per user test requirement
-    // In real scenario, you can use: new Date().toISOString().split('T')[0];
-    const today = new Date();
-    const defaultDate = today.getFullYear() + '-' +
-    String(today.getMonth() + 1).padStart(2, '0') + '-' +
-    String(today.getDate()).padStart(2, '0');
-
-     datePicker.value = defaultDate;
-     updateUI(defaultDate);
+    const defaultDate = getLocalTodayString();
+    datePicker.value = defaultDate;
+    updateUI(defaultDate);
 });
 
-// 6. Handle Date Changes
+// 6. Reliable Trigger & Instant Date Change Listeners
+dateDropdownBtn.addEventListener('click', (e) => {
+    if (e.target !== datePicker && typeof datePicker.showPicker === 'function') {
+        try {
+            datePicker.showPicker();
+        } catch (err) {
+            datePicker.focus();
+        }
+    }
+});
+
+datePicker.addEventListener('input', (e) => {
+    updateUI(e.target.value);
+});
+
 datePicker.addEventListener('change', (e) => {
     updateUI(e.target.value);
 });
+
+if (todayBtn) {
+    todayBtn.addEventListener('click', () => {
+        const todayStr = getLocalTodayString();
+        datePicker.value = todayStr;
+        updateUI(todayStr);
+    });
+}
