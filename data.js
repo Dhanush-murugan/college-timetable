@@ -2,50 +2,58 @@
 // 1. STAFF DIRECTORY (Full Names)
 // ==========================================
 const staffList = {
-    "MRK": "Dr. M. Ramesh Kumar",
-    "MSR": "Dr. M. Sundara Rajan",
-    "VAT": "Dr. V. Asaithambi",
-    "RTS": "Dr. R. Thirumalai Selvi",
-    "RK":  "Dr. R. Kalaimagal",
-    "VR":  "Dr. V. Ramya",
-    "MSK": "Dr. M. Suriakala",
-    "":    "Staff Not Assigned" // Fallback for empty brackets like PROJ()
+    "MRK":  "Dr. M. Ramesh Kumar",
+    "MSR":  "Dr. M. Sundara Rajan",
+    "VAT":  "Dr. V. Asaithambi",
+    "RTS":  "Dr. R. Thirumalai Selvi",
+    "RK":   "Dr. R. Kalaimagal",
+    "ANS":  "Dr. A.N. Swaminathan",
+    "VR":   "Dr. V. Ramya",
+    "MSK":  "Dr. M. Suriakala",
+    "TT-I": "Tamil Staff (I Year)",
+    "ET-I": "English Staff (I Year)",
+    "TT-II": "Tamil Staff (II Year)",
+    "ET-II": "English Staff (II Year)",
+    "":     "Staff Not Assigned" // Fallback for empty brackets
 };
 
 // ==========================================
 // 2. SUBJECTS DIRECTORY (Full Forms)
 // ==========================================
 const subjectList = {
-    "PYT": "Python Programming",
-    "TAMIL": "Tamil Language",
-    "ENGLISH": "English Language",
-    "FC": "Foundation Course",
-    "MP": "Microprocessors",
-    "AOA": "Analysis of Algorithms",
-    "SE": "Software Engineering",
-    "DBMS": "Database Management Systems",
-    "BDA": "Big Data Analytics",
-    "DBMS LAB": "DBMS Practical",
-    "ADALAB": "ADA Practical",
-    "OOAD": "Object Oriented Analysis & Design",
-    "A.PY": "Advanced Python ",
-    "ADA": "Analysis and Design of Algorithms",
-    "DIP": "Digital Image Processing",
-    "NSC": "Network Security & Cryptography",
-    "BT": "Blockchain Technology",
-    "CC": "Cloud Computing",
-    "OS": "Operating Systems",
-    "GT": "Graph Theory",
-    "NUM.METH": "Numerical Methods",
-    "PY. LAB": "Python Practical",
-    "ES": "Embedded Systems",
-    "PROJ": "Project Work",
-    "NAAN": "Naan Mudhalvan Scheme",
-    "VE": "Value Education",
-    "SEC": "Skill Enhancement Course",
-    "DIP LAB": "DIP Practical",
-    "MP LAB": "Microprocessor Practical",
-    "ASE": "Advanced Software Engineering"
+    "PSEC-I":   "Professional Skill Enhancement Course - I",
+    "PSEC-III": "Professional Skill Enhancement Course - III",
+    "IOT":      "Internet of Things",
+    "IOTA":     "Internet of Things & Applications",
+    "AJP":      "Advanced Java Programming",
+    "AJP-LAB":  "Advanced Java Programming Practical",
+    "WS":       "Web Services",
+    "WS-LAB":   "Web Services Practical",
+    "RPA":      "Robotic Process Automation",
+    "PROJ":     "Project Work",
+    "SEC-II":   "Skill Enhancement Course - II",
+    "SEC-III":  "Skill Enhancement Course - III",
+    "SEC-V":    "Skill Enhancement Course - V",
+    "SEC-VI":   "Skill Enhancement Course - VI",
+    "SEC-VIII": "Skill Enhancement Course - VIII",
+    "DE":       "Digital Electronics",
+    "DSA":      "Data Structures & Algorithms",
+    "DSA-LAB":  "Data Structures & Algorithms Practical",
+    "TAM-I":    "Tamil - I",
+    "ENG-I":    "English - I",
+    "TAM-II":   "Tamil - II",
+    "ENG-II":   "English - II",
+    "EVS":      "Environmental Studies",
+    "JP":       "Java Programming",
+    "JP-LAB":   "Java Programming Practical",
+    "CC":       "Cloud Computing",
+    ".NET":     ".NET Programming",
+    ".NET-LAB": ".NET Programming Practical",
+    "CN":       "Computer Networks",
+    "DMW":      "Data Mining & Warehousing",
+    "PYN-LAB":  "Python Practical",
+    "RMT":      "Resource Management Techniques",
+    "AOS":      "Advanced Operating Systems"
 };
 
 // ==========================================
@@ -169,49 +177,49 @@ const calendarConfig = {
 };
 
 // ==========================================
-// 4. TIMETABLE CONFIGURATION (Direct from image)
+// 4. TIMETABLE CONFIGURATION (Even Semester 2026-27)
 // ==========================================
 const timeTableConfig = {
     "I": {
-        "I BSc": ["PYT(MRK)", "PYT(MRK)", "FC(VR)", "TAMIL", "ENGLISH"],
-        "II BSc": ["TAMIL", "ENGLISH", "MP(MSR)", "AOA(MSR)", "MP(RTS)"],
-        "III BSc": ["SE(MSR)", "DBMS(VAT)", "BDA(RTS)", "DBMS LAB(VAT)", "DBMS LAB(VAT)"],
-        "I MSc": ["ADALAB(RK)", "ADALAB(RK)", "OOAD(VAT)", "A.PY(MRK)", "ADA(RK)","ADALAB(MSK)","ADALAB(MSK)"],
-        "II MSc": ["DIP(RTS)", "NSC(MSK)", "NSC(MSK)", "BT(VR)", "CC(MSK)"]
+        "I BSc":   ["DE(RK)", "SEC-III(VAT)", "DSA(VR)", "TAM-I(TT-I)", "ENG-I(ET-I)"],
+        "II BSc":  ["SEC-V(MSK)", "EVS(MSR)", "JP(VAT)", "ENG-II(ET-II)", "TAM-II(TT-II)"],
+        "III BSc": ["IOTA(RTS)", "SEC-VIII(VR)", "CC(MSR)", ".NET(MSK)", "CN(MRK)"],
+        "I MSc":   ["IOT(VAT)", "PSEC-I(RTS)", "AJP-LAB(RK)", "AJP-LAB(RK)", "AJP(RK)"],
+        "II MSc":  ["WS-LAB(ANS)", "WS-LAB(ANS)", "WS-LAB(RTS)", "RPA(MSR)", "PROJ(ANS)"]
     },
     "II": {
-        "I BSc": ["NUM.METH(VR)", "ENGLISH", "TAMIL", "PYT(MRK)", "PYT(MRK)"],
-        "II BSc": ["MP LAB(MSR)", "MP LAB(MSR)", "GT(MSK)", "TAMIL", "ENGLISH"],
-        "III BSc": ["DBMS(VAT)", "OS(RK)", "SE(MSR)", "BDA(RTS)", "PROJ()"],
-        "I MSc": ["ADA(RK)", "A.PY(MRK)", "OOAD(VAT)", "OOAD(VAT)", "ASE(MSR)","ADA(RK)","ADA(RK)"],
-        "II MSc": ["DIP(RTS)", "NSC(MSK)", "BT(VR)", "DIP LAB(VR)", "DIP LAB(VR)"]
+        "I BSc":   ["DSA(VR)", "DE(RK)", "DSA(VR)", "TAM-I(TT-I)", "ENG-I(ET-I)"],
+        "II BSc":  ["JP(VAT)", "RMT(ANS)", "SEC-VI(ANS)", "ENG-II(ET-II)", "TAM-II(TT-II)"],
+        "III BSc": ["CC(MSR)", ".NET(MSK)", "CN(MRK)", ".NET(MSK)", "IOTA(RTS)"],
+        "I MSc":   ["DMW(RTS)", "PSEC-I(RTS)", "AJP-LAB(RTS)", "AJP-LAB(RTS)", "AJP(RK)"],
+        "II MSc":  ["PROJ(MSK)", "WS(VR)", "RPA(MSR)", "PYN-LAB(MRK)", "PYN-LAB(MRK)"]
     },
     "III": {
-        "I BSc": ["PY. LAB(MRK)", "PY. LAB(MSK)", "NUM.METH(VR)", "ENGLISH", "TAMIL"],
-        "II BSc": ["GT(MSK)", "ENGLISH", "MP(MSR)", "TAMIL", "MP(RTS)"],
-        "III BSc": ["BDA(RTS)", "SE(MSR)", "DBMS(VAT)", "PROJ()", "PROJ()"],
-        "I MSc": ["ADA(RK)", "A.PY(MRK)", "ADALAB(RK)", "ADALAB(RK)", "ASE(MSR)","ADALAB(RK)","ADALAB(RK)"],
-        "II MSc": ["ES(VAT)", "BT(VR)", "DIP(RTS)", "CC(MSK)", "CC(MSK)"]
+        "I BSc":   ["DSA-LAB(VR)", "DSA-LAB(RTS)", "DSA-LAB(VR)", "TAM-I(TT-I)", "ENG-I(ET-I)"],
+        "II BSc":  ["JP-LAB(VAT)", "JP-LAB(VAT)", "EVS(MSR)", "ENG-II(ET-II)", "TAM-II(TT-II)"],
+        "III BSc": ["CC(MSR)", "CN(MRK)", "IOTA(RTS)", ".NET(MSK)", "CN(MRK)"],
+        "I MSc":   ["AOS(MSK)", "AJP(RK)", "AOS(MSK)", "DMW(RTS)", "IOT(VAT)"],
+        "II MSc":  ["PROJ(ANS)", "WS-LAB(ANS)", "WS-LAB(ANS)", "RPA(MSR)", "WS(VR)"]
     },
     "IV": {
-        "I BSc": ["ENGLISH", "PY. LAB(MRK)", "PY. LAB(MRK)", "NUM.METH(VR)", "TAMIL"],
-        "II BSc": ["GT(MSK)", "MP(RTS)", "AOA(RK)", "TAMIL", "ENGLISH"],
-        "III BSc": ["SE(MSR)", "DBMS(VAT)", "NAAN()", "NAAN()", "OS(RK)"],
-        "I MSc": ["ADA(RK)", "ASE(MSR)", "OOAD(VAT)", "ASE(MSR)", "A.PY(MRK)","OOAD(VAT)","OOAD(VAT)"],
-        "II MSc": ["NSC(VR)", "CC(MSK)", "DIP(RTS)", "DIP LAB(RTS)", "DIP LAB(RTS)"]
+        "I BSc":   ["DE(RK)", "DSA(VR)", "SEC-II(RK)", "TAM-I(TT-I)", "ENG-I(ET-I)"],
+        "II BSc":  ["JP-LAB(VAT)", "JP-LAB(VAT)", "JP(VAT)", "ENG-II(ET-II)", "TAM-II(TT-II)"],
+        "III BSc": [".NET(MSK)", "IOTA(RTS)", "SEC-VIII(VR)", ".NET-LAB(MSR)", ".NET-LAB(MSR)"],
+        "I MSc":   ["AOS(ANS)", "AJP(RK)", "AOS(MSK)", "IOT(VAT)", "DMW(RTS)"],
+        "II MSc":  ["RPA(MSR)", "WS(VR)", "PROJ(MSR)", "PROJ(ANS)", "PSEC-III(MRK)"]
     },
     "V": {
-        "I BSc": ["TAMIL", "ENGLISH", "PY. LAB(MRK)", "SEC(RK)", "SEC(RK)"],
-        "II BSc": ["ENGLISH", "GT(MSK)", "VE(VR)", "VE(MRK)", "TAMIL"],
-        "III BSc": ["DBMS LAB(VAT)", "DBMS LAB(VAT)", "BDA(RTS)", "SE(MSR)", "PROJ()"],
-        "I MSc": ["ADA(RK)", "A.PY(MRK)", "ASE(MSR)", "ADALAB(MSK)", "ADALAB(MSK)","ASE(MSR)","ASE(MSR)"],
-        "II MSc": ["CC(MSK)", "DIP(RTS)", "ES(VAT)", "NSC(VR)", "BT(VR)"]
+        "I BSc":   ["DE(RK)", "DSA-LAB(VR)", "DSA-LAB(VR)", "TAM-I(TT-I)", "ENG-I(ET-I)"],
+        "II BSc":  ["RMT(ANS)", "SEC-VI(ANS)", "JP(VAT)", "ENG-II(ET-II)", "TAM-II(TT-II)"],
+        "III BSc": ["CC(MSR)", ".NET(MSK)", "CN(MRK)", ".NET-LAB(MSK)", ".NET-LAB(MSK)"],
+        "I MSc":   ["IOT(VAT)", "DMW(RTS)", "AJP-LAB(RK)", "AJP-LAB(RK)", "AJP(RK)"],
+        "II MSc":  ["PSEC-III(MRK)", "WS(VR)", "PROJ(ANS)", "RPA(MSR)", "PROJ(MRK)"]
     },
     "VI": {
-        "I BSc": ["ENGLISH", "TAMIL", "PYT(MRK)", "NUM.METH(VR)", "FC(VR)"],
-        "II BSc": ["MP LAB(VR)", "MP LAB(VR)", "MP LAB(MSR)", "ENGLISH", "TAMIL"],
-        "III BSc": ["OS(RK)", "OS(RK)", "PROJ()", "PROJ()", "DBMS(VAT)"],
-        "I MSc": ["OOAD(VAT)", "A.PY(MRK)", "ADA(RK)", "OOAD(VAT)", "ASE(MSR)","A.PY(MRK)","A.PY(MRK)"],
-        "II MSc": ["NSC(MSK)", "DIP(RTS)", "CC(MSK)", "DIP LAB(RTS)", "DIP LAB(RTS)"]
+        "I BSc":   ["SEC-II(RK)", "SEC-III(VAT)", "DSA(VR)", "TAM-I(TT-I)", "ENG-I(ET-I)"],
+        "II BSc":  ["JP(VAT)", "RMT(ANS)", "RMT(ANS)", "ENG-II(ET-II)", "TAM-II(TT-II)"],
+        "III BSc": ["CC(MSR)", "IOTA(RTS)", ".NET-LAB(MSK)", ".NET-LAB(MSK)", "CN(MRK)"],
+        "I MSc":   ["AJP(RK)", "AOS(MSK)", "IOT(VAT)", "AOS(ANS)", "DMW(RTS)"],
+        "II MSc":  ["PYN-LAB(MRK)", "PYN-LAB(MRK)", "PYN-LAB(MRK)", "PROJ(MSR)", "WS(VR)"]
     }
 };
